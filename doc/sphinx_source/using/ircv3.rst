@@ -1,5 +1,5 @@
 IRCv3 support
-Last revised: November 27, 2021
+Last revised: November 24, 2026
 
 =============
 IRCv3 support
@@ -31,12 +31,14 @@ The following capabilities are supported by Eggdrop:
  * account-notify
  * account-tag
  * away-notify
+ * batch
  * BOT 005 mode
  * cap-notify
  * chghost
  * echo-message
  * extended-join
  * invite-notify
+ * labeled-response
  * message-tags
  * Monitor
  * server-time
