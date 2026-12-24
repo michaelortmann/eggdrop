@@ -482,8 +482,7 @@ static size_t webui_frame(char **dst, char *src, size_t len) {
   return len;
 }
 
-/* TODO: return error code ? */
-static void webui_unframe(int sock, char *buf, int *len)
+static int webui_unframe(int sock, char *buf, int *len)
 {
   int i;
   uint8_t *key, *payload;
@@ -527,9 +526,7 @@ static void webui_unframe(int sock, char *buf, int *len)
            status_code == 1001 ? " (Going Away)" :
              status_code == 1005 ? " (No Status Rcvd)" : "",
            sock);
-    killsock(sock);
-    lostdcc(findanyidx(sock));
-    return;
+    return -1;
   }
 
   memmove(buf, payload, *len);
@@ -537,14 +534,11 @@ static void webui_unframe(int sock, char *buf, int *len)
   /* so now we have to add \r\n here :/ */
   strcpy(buf + *len, "\r\n");
   *len+= 2;
-  return;
+  return 0;
 
 bogus:
-  /* TODO: return error code ? */
   putlog(LOG_MISC, "*", "WEBUI error: bogus WebSocket frame from sock %i", sock);
-  killsock(sock);
-  lostdcc(findanyidx(sock));
-  return;
+  return -1;
 }
 
 static char *webui_close(void)
