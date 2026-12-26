@@ -553,7 +553,7 @@ char * add_timer(tcl_timer_t ** stack, int elapse, int count,
     }
     l = snprintf(NULL, 0, "timer%s", stringid);
     (*stack)->name = nmalloc(l + 1);
-    l = sprintf((*stack)->name, "timer%s", stringid);
+    sprintf((*stack)->name, "timer%s", stringid);
   }
   return (*stack)->name;
 }
