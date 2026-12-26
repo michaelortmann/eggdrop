@@ -524,7 +524,7 @@ char * add_timer(tcl_timer_t ** stack, int elapse, int count,
                         char *cmd, char *name, unsigned long prev_id)
 {
   tcl_timer_t *old = (*stack);
-  char stringid[8];
+  char stringid[21];
   unsigned int ret;
 
   *stack = nmalloc(sizeof **stack);
